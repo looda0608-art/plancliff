@@ -215,7 +215,7 @@
 
     /* ---- table ---- */
     var tbl = '<div class="tbl-wrap"><table class="tbl"><thead><tr>' +
-      '<th>Plan</th><th>Premium/yr</th><th>Deductible</th><th>Coins.</th><th>OOP max</th>' +
+      '<th>Plan</th><th>Premium/yr</th><th>OOP max</th>' +
       '<th>You pay at ' + money0(spend) + '</th><th>Total at ' + money0(spend) + '</th><th>Worst year</th>' +
       '</tr></thead><tbody>';
     rows.forEach(function (r) {
@@ -223,15 +223,14 @@
         '<td><span class="dot" style="background:' + COLORS[r.index] + '"></span>' + esc(r.plan) +
           (r.hsa.own || r.employerHsa ? ' <span style="color:#7d90a8;font-size:10.5px">HSA</span>' : '') + '</td>' +
         '<td>' + money0(r.premium) + '</td>' +
-        '<td>' + money0(E.normalizePlan(plans[r.index]).deductible) + '</td>' +
-        '<td>' + pct(E.normalizePlan(plans[r.index]).coinsurance) + '</td>' +
         '<td>' + money0(E.normalizePlan(plans[r.index]).oopMax) + '</td>' +
         '<td>' + money0(r.oop) + '</td>' +
         '<td class="v">' + money0(r.net) + '</td>' +
         '<td>' + money0(r.worst.net) + '</td>' +
       '</tr>';
     });
-    tbl += '</tbody></table></div>';
+    tbl += '</tbody></table></div>' +
+      '<p class="tip">Deductible and coinsurance for each plan sit in the cards on the left; this table is what they add up to for the year.</p>';
 
     /* ---- ranges ---- */
     var total = ranges.length ? (ranges[ranges.length - 1].to - ranges[0].from) : 1;
