@@ -136,7 +136,7 @@
     });
 
     // ---- crossover markers ----
-    (spec.markers || []).forEach(function (m) {
+    (spec.markers || []).forEach(function (m, mi) {
       if (m.x < xMin || m.x > xMax) return;
       var x = X(m.x);
       ctx.strokeStyle = m.color || 'rgba(255,255,255,.30)';
@@ -150,9 +150,10 @@
       if (m.label) {
         ctx.fillStyle = m.color || '#b6c5d6';
         ctx.font = '10.5px ' + FONT;
-        ctx.textAlign = x > pad.l + w - 60 ? 'right' : 'left';
+        ctx.textAlign = 'center';
         ctx.textBaseline = 'bottom';
-        ctx.fillText(m.label, x + (x > pad.l + w - 60 ? -4 : 4), pad.t + h - 4);
+        // two rows so neighbouring break-evens never print over each other
+        ctx.fillText(m.label, x, pad.t + h - 4 - (mi % 2 ? 15 : 0));
       }
     });
 
@@ -208,8 +209,8 @@
       ctx.fillStyle = '#66788f';
       ctx.font = '10.5px ' + FONT;
       ctx.textAlign = 'right';
-      ctx.textBaseline = 'top';
-      ctx.fillText(spec.xLabel, pad.l + w, pad.t + h + 8);
+      ctx.textBaseline = 'bottom';
+      ctx.fillText(spec.xLabel, pad.l + w, pad.t - 7);
     }
 
     return { X: X, Y: Y, pad: pad, w: w, h: h, xMin: xMin, xMax: xMax };
