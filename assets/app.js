@@ -524,7 +524,7 @@
     if (state.mode === 'aca') {
       var sc = E.acaScenario(acaInputs());
       head = 'At ' + money0(state.aca.magi) + ' of income';
-      big = money0(sc.credit) + ' credit';
+      big = money0(sc.credit.credit) + ' credit';
       sub = 'Silver net ' + money0(sc.netSilverPremium) + ' · Bronze ' + money0(sc.netBronzePremium) +
             ' · cliff at ' + money0(sc.credit.cliff);
       var cdata = E.acaCurve({
@@ -556,19 +556,31 @@
     g.fillStyle = '#b6c5d6'; g.font = '22px -apple-system,Segoe UI,Roboto,sans-serif';
     g.fillText(sub.length > 62 ? sub.slice(0, 61) + '…' : sub, 56, 258);
 
-    // right column: per-plan numbers
-    var rows2 = state.mode === 'aca' ? [] : plans.map(function (p, i) {
-      var c = E.planCost(p, state.spend, opts); c.index = i; return c;
-    }).sort(function (a, b) { return a.net - b.net; });
-    if (rows2.length) {
+    // right column: the numbers that matter in this mode
+    var side = [];
+    if (state.mode === 'aca') {
+      side = [
+        { color: '#5b93f7', label: 'Credit', value: money0(sc.credit.credit) },
+        { color: '#5b93f7', label: 'Net silver premium', value: money0(sc.netSilverPremium) },
+        { color: '#2ee6a8', label: 'Bronze premium', value: money0(sc.netBronzePremium) },
+        { color: '#ff7285', label: 'Cliff at', value: money0(sc.credit.cliff) }
+      ];
+    } else {
+      plans.map(function (p, i) {
+        var c = E.planCost(p, state.spend, opts); c.index = i; return c;
+      }).sort(function (a, b) { return a.net - b.net; }).forEach(function (r) {
+        side.push({ color: COLORS[r.index], label: r.plan, value: money0(r.net) });
+      });
+    }
+    if (side.length) {
       var y = 330;
-      rows2.forEach(function (r) {
-        g.fillStyle = COLORS[r.index];
+      side.forEach(function (r) {
+        g.fillStyle = r.color;
         g.fillRect(830, y - 16, 12, 12);
         g.fillStyle = '#e9f1fa'; g.font = '600 20px -apple-system,Segoe UI,Roboto,sans-serif';
-        g.fillText(r.plan.length > 17 ? r.plan.slice(0, 16) + '…' : r.plan, 854, y);
+        g.fillText(r.label.length > 17 ? r.label.slice(0, 16) + '…' : r.label, 854, y);
         g.fillStyle = '#b6c5d6'; g.font = '20px -apple-system,Segoe UI,Roboto,sans-serif';
-        g.fillText(money0(r.net), 1090, y);
+        g.fillText(r.value, 1090, y);
         y += 44;
       });
     }
