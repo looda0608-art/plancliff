@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Health Plan Cost Curve Calculator 2027 — HDHP vs PPO vs ACA | PlanCliff</title>
+<meta name="description" content="Compare up to three health plans on one curve: premium, deductible, coinsurance and out-of-pocket maximum from $0 to $150,000 of care. Adds HSA and FSA tax savings (2026 limits: $4,400 / $8,750 self-only, $3,400 FSA), employer HSA deposits, break-even points, and the 2027 ACA premium tax credit with its 400% FPL cliff ($63,840 for one person). Free, no signup, nothing leaves your browser.">
+<meta name="keywords" content="hdhp vs ppo calculator, health plan cost curve, deductible vs out of pocket maximum calculator, hsa vs fsa which is better, aca subsidy calculator 2027, 400% fpl cliff, premium tax credit calculator, coinsurance calculator, open enrollment 2027, health insurance cost calculator">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="PlanCliff">
+<meta name="theme-color" content="#060a11">
+<link rel="canonical" href="https://looda0608-art.github.io/plancliff/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PlanCliff">
+<meta property="og:title" content="The health plan cost curve — HDHP vs PPO, HSA, and the 2027 ACA cliff">
+<meta property="og:description" content="One chart of what each plan actually costs from $0 to $150,000 of care, with HSA/FSA tax savings and the 2027 premium tax credit. Free, no signup.">
+<meta property="og:url" content="https://looda0608-art.github.io/plancliff/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PlanCliff — health plan cost curve for 2027 open enrollment">
+<meta name="twitter:description" content="HDHP vs PPO vs ACA on one curve, with break-evens, HSA savings and the 400% FPL subsidy cliff.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23070b12'/%3E%3Cpath d='M16 72 L38 72 L52 30 L66 62 L84 62' stroke='%232ee6a8' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css?v=20261215a">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "PlanCliff — health plan cost curve",
+      "url": "https://looda0608-art.github.io/plancliff/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript. No account, no install.",
+      "inLanguage": "en",
+      "description": "Compares up to three health plans across $0–$150,000 of annual medical spending, including deductible, coinsurance, out-of-pocket maximum, employer HSA deposits, HSA/FSA tax savings at your marginal rate, and the 2027 ACA premium tax credit with the 400% federal poverty level cliff.",
+      "featureList": [
+        "Annual net-cost curve for up to three plans from $0 to $150,000 of care",
+        "Exact break-even points and the cheapest plan for every spending range",
+        "Worst-case year: premium plus out-of-pocket maximum",
+        "HSA contribution and FSA forfeiture modelling at your marginal tax rate",
+        "2027 ACA premium tax credit with the 400% FPL cliff",
+        "Shareable link and a downloadable summary card"
+      ],
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "PlanCliff", "item": "https://looda0608-art.github.io/plancliff/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is an HDHP with an HSA cheaper than a PPO?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It depends on how much care you expect. An HDHP usually wins when you spend very little, because the premium and an employer HSA deposit are worth more than the higher deductible. The traditional PPO usually wins in the middle, once the deductible gap exceeds the premium gap. In a catastrophic year the HDHP can win again if its out-of-pocket maximum is lower. PlanCliff solves the exact crossover points so you can see which of those three zones you are in." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the same plan appear cheapest at both low and high spending?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Because a plan has two independent levers: what you pay before the deductible is met, and the ceiling you can never exceed. A plan with a low premium and a low out-of-pocket maximum is cheapest from the first dollar and again past the point where its cap is reached, while a plan with a low deductible but a high cap can be cheapest only in the middle. Each crossover on the curve is a dollar amount where the two plans cost the same." }
+        },
+        {
+          "@type": "Question",
+          "name": "Did the ACA 400% federal poverty level cliff come back for 2027?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The enhanced subsidies that removed the income limit expired at the end of 2025, so the hard cliff applies again. For 2027 coverage a household must have MAGI of at least 100% and at most 400% of the federal poverty line to receive a premium tax credit. After the loss of the enhancement, eligibility ends at 400% of FPL, which is $63,840 for a single person and $132,000 for a family of four using the 2026 HHS guidelines that govern 2027 coverage. One dollar above that line is a credit of zero." }
+        },
+        {
+          "@type": "Question",
+          "name": "What counts as MAGI for the premium tax credit?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Adjusted gross income plus tax-exempt interest, tax-exempt foreign earned income, non-taxable Social Security benefits and any excluded foreign income. Wages, self-employment income, interest, dividends, capital gains, rental income, unemployment benefits and taxable Social Security all flow into it. Pre-tax 401(k) and 403(b) deferrals, HSA contributions through payroll, a traditional IRA deduction and the self-employed health insurance deduction all lower it." }
+        },
+        {
+          "@type": "Question",
+          "name": "Are the HSA and FSA limits in the calculator for 2026 or 2027?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The account limits modeled are the 2026 figures: $4,400 self-only and $8,750 family for an HSA, plus a $1,000 catch-up at age 55 or older, and $3,400 for a health FSA with a $680 carryover. The IRS has announced 2027 HSA limits of $4,500 self-only and $9,000 family in Publication 969, which raises the tax saving by about $22 at a 22% rate and does not change any conclusion here. A health FSA limit for 2027 has not been published in this tool's sources." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I contribute to an HSA and a health FSA in the same year?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Not with a general-purpose health FSA. Coverage under a general FSA that can reimburse any medical expense disqualifies you from HSA contributions for those months, even if you never use it. A limited-purpose FSA that only covers dental and vision, or a post-deductible FSA, does not block HSA eligibility. This calculator models one or the other: the FSA field is ignored on a plan you marked HSA-eligible." }
+        },
+        {
+          "@type": "Question",
+          "name": "How does coinsurance make the curve bend?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Until the deductible is met you pay 100% of the allowed amount, so the curve rises one dollar for every dollar of care. After the deductible you pay only your coinsurance share, so the curve rises more slowly. Once your spending reaches the out-of-pocket maximum the curve goes flat: the plan pays everything else for the rest of the year. Those two bends are the only places the slope changes, which is why break-evens are exact and not sampled." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the calculator include copays, out-of-network care or prescriptions?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. It models in-network allowed spending with a deductible, a coinsurance rate and an out-of-pocket maximum, which is the structure that decides HDHP versus PPO. Copay plans, drug tiers, out-of-network balances and surprise billing sit on top of that. Use the curve to choose the shape of the plan, then read the Summary of Benefits and Coverage for the copay detail." }
+        },
+        {
+          "@type": "Question",
+          "name": "How accurate is the premium tax credit estimate?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It applies the 2027 applicable percentage table from Rev. Proc. 2026-26 to household income measured against the 2026 HHS poverty guidelines, and compares that required contribution with the second-lowest-cost silver premium you enter. The marketplace's final figure also depends on the ages of everyone enrolled, rating areas, tobacco use and the exact benchmark plan, so treat this as a planning number and confirm it in your marketplace account." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my income or health spending sent anywhere?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Every calculation runs in your browser. Nothing is uploaded, there is no account, and no value you type is stored on a server. A shared link carries your inputs in the part of the URL after the hash, which browsers do not send to a server, so the link stays on your side until you paste it somewhere." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Google tag (gtag.js) — GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T49T0RE5WC');
+</script>
+</head>
+<body>
+<div class="glow"></div>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="./"><span class="mark">◭</span> PlanCliff</a>
+    <nav class="nav">
+      <a href="#calculator">Calculator</a>
+      <a href="#aca">ACA 2027</a>
+      <a href="#how">How the math works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="badge">2027 open enrollment · IRS 2026 account limits · Rev. Proc. 2026-26 credit table</span>
+    <h1>The health plan <span class="grad">cost curve</span></h1>
+    <p class="lead">Two plans, three plans — put them on one line from <b>$0 to $150,000</b> of care and the cheap premium stops looking cheap. PlanCliff draws the whole year, marks the exact break-evens, adds the HSA and FSA tax effect, and shows where the 2027 ACA subsidy falls off a cliff.</p>
+    <p class="updated">Last verified 15 December 2026 · figures from IRS Rev. Proc. 2025-19, IRS Rev. Proc. 2026-26, HHS ASPE guidelines and CMS · estimates only, not insurance or tax advice</p>
+  </section>
+
+  <div class="mode-tabs" id="calculator">
+    <button data-mode="employer" class="on" type="button">Employer plans · HDHP vs PPO</button>
+    <button data-mode="aca" type="button">ACA marketplace · 2027</button>
+  </div>
+
+  <!-- ============================ EMPLOYER ============================ -->
+  <section id="mode-employer">
+    <div class="calc-grid">
+      <div class="panel">
+        <div class="panel-head"><h2>Your year</h2><span class="hint">Everything recalculates as you type</span></div>
+
+        <div class="field">
+          <label for="spend">Expected medical spending <span class="sub">allowed amount, in-network, for the year</span></label>
+          <div class="inp"><span class="pre">$</span><input id="spend" type="number" min="0" max="150000" step="50" value="6000"><span class="unit">/ year</span></div>
+          <input id="spend-range" type="range" min="0" max="1000" step="1" value="0" aria-label="Expected medical spending">
+          <p class="tip">A healthy year is often under $2,000; one hospital stay can pass $40,000. Click anywhere on the curve below to set this.</p>
+        </div>
+
+        <div class="sec">Plans to compare</div>
+        <div id="plan-list"></div>
+        <button type="button" class="add-plan" id="add-plan">+ Add a third plan</button>
+
+        <details class="adv">
+          <summary>Tax rate, HSA and FSA</summary>
+          <div class="body">
+            <div class="row">
+              <div class="field">
+                <label for="rate">Federal marginal rate</label>
+                <select id="rate">
+                  <option value="0.10">10%</option>
+                  <option value="0.12">12%</option>
+                  <option value="0.22" selected>22%</option>
+                  <option value="0.24">24%</option>
+                  <option value="0.32">32%</option>
+                  <option value="0.35">35%</option>
+                  <option value="0.37">37%</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="state-rate">State income tax <span class="sub">%</span></label>
+                <div class="inp"><input id="state-rate" type="number" min="0" max="13" step="0.1" value="0"><span class="unit">%</span></div>
+              </div>
+            </div>
+            <label class="chk"><input type="checkbox" id="payroll" checked><span>Payroll deduction — also saves 7.65% FICA</span></label>
+            <div class="row">
+              <div class="field">
+                <label for="coverage">HSA coverage level</label>
+                <select id="coverage">
+                  <option value="self" selected>Self-only — $4,400</option>
+                  <option value="family">Family — $8,750</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="hsa-contrib">Your HSA contribution <span class="sub">/yr</span></label>
+                <div class="inp"><span class="pre">$</span><input id="hsa-contrib" type="number" min="0" step="50" value="0"></div>
+              </div>
+            </div>
+            <label class="chk"><input type="checkbox" id="age55"><span>Age 55+ — add the $1,000 catch-up</span></label>
+            <div class="row">
+              <div class="field">
+                <label for="fsa-contrib">Health FSA contribution <span class="sub">max $3,400</span></label>
+                <div class="inp"><span class="pre">$</span><input id="fsa-contrib" type="number" min="0" step="50" value="0"></div>
+              </div>
+              <div class="field">
+                <label for="other-elig">Other eligible spend <span class="sub">dental, vision</span></label>
+                <div class="inp"><span class="pre">$</span><input id="other-elig" type="number" min="0" step="50" value="0"></div>
+              </div>
+            </div>
+            <p class="tip">HSA is modelled on HSA-eligible plans only and FSA on the others, because a general-purpose FSA blocks HSA contributions. Employee HSA and FSA dollars inside a cafeteria plan also escape the 7.65% payroll tax.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>Verdict</h2><span class="hint">cheapest net year</span></div>
+        <div id="emp-verdict"></div>
+        <div id="emp-stats"></div>
+        <div id="emp-table"></div>
+        <div class="res-actions">
+          <button type="button" class="btn" data-action="summary">Copy summary</button>
+          <button type="button" class="btn ghost" data-action="link">Share link</button>
+          <button type="button" class="btn ghost" data-action="png">Save card (PNG)</button>
+          <button type="button" class="btn ghost" data-action="reset">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel chart-panel" style="margin-top:16px">
+      <div class="chart-head">
+        <h2>Annual cost at every level of care</h2>
+        <div class="seg">
+          <button type="button" data-xview="25000">$0–25k</button>
+          <button type="button" data-xview="75000">$0–75k</button>
+          <button type="button" data-xview="150000" class="on">$0–150k</button>
+        </div>
+      </div>
+      <div class="legend" id="emp-legend"></div>
+      <div class="chart-wrap"><canvas id="emp-chart"></canvas></div>
+      <div class="chart-readout" id="emp-readout"></div>
+    </div>
+
+    <div class="calc-grid" style="margin-top:16px">
+      <div class="panel"><div id="emp-ranges"></div></div>
+      <div class="panel"><div class="sec">What moves the answer</div><div id="emp-notes"></div></div>
+    </div>
+  </section>
+
+  <!-- ============================== ACA ============================== -->
+  <section id="mode-aca" hidden>
+    <div class="calc-grid">
+      <div class="panel">
+        <div class="panel-head"><h2>Household</h2><span class="hint">2027 coverage year · Rev. Proc. 2026-26</span></div>
+
+        <div class="row">
+          <div class="field">
+            <label for="hh-size">People in household</label>
+            <select id="hh-size">
+              <option value="1" selected>1</option><option value="2">2</option><option value="3">3</option>
+              <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+              <option value="7">7</option><option value="8">8</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="aca-spend">Expected care <span class="sub">allowed</span></label>
+            <div class="inp"><span class="pre">$</span><input id="aca-spend" type="number" min="0" step="100" value="3000"></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="magi">Household MAGI <span class="sub">what the marketplace counts</span></label>
+          <div class="inp"><span class="pre">$</span><input id="magi" type="number" min="0" step="100" value="45000"><span class="unit">/ year</span></div>
+          <input id="magi-range" type="range" min="0" max="79800" step="500" value="45000" aria-label="Household MAGI">
+          <p class="tip">Wages, self-employment, interest, dividends, capital gains, rental income and unemployment all count. 401(k) deferrals, payroll HSA contributions, a traditional IRA deduction and the self-employed health insurance deduction lower it.</p>
+        </div>
+
+        <div class="sec">Plans</div>
+        <div class="row-3">
+          <div class="field"><label for="bench-prem">Benchmark silver <span class="sub">/mo</span></label><div class="inp"><span class="pre">$</span><input id="bench-prem" type="number" min="0" step="10" value="850"></div></div>
+          <div class="field"><label for="silver-prem">Your silver <span class="sub">/mo</span></label><div class="inp"><span class="pre">$</span><input id="silver-prem" type="number" min="0" step="10" value="850"></div></div>
+          <div class="field"><label for="bronze-prem">Bronze <span class="sub">/mo</span></label><div class="inp"><span class="pre">$</span><input id="bronze-prem" type="number" min="0" step="10" value="480"></div></div>
+        </div>
+
+        <details class="adv">
+          <summary>Plan detail — deductible, coinsurance, out-of-pocket max</summary>
+          <div class="body">
+            <div class="sec">Silver</div>
+            <div class="row-3">
+              <div class="field"><label for="silver-ded">Deductible</label><div class="inp"><span class="pre">$</span><input id="silver-ded" type="number" min="0" step="50" value="5800"></div></div>
+              <div class="field"><label for="silver-coins">Coinsurance</label><div class="inp"><input id="silver-coins" type="number" min="0" max="100" step="1" value="30"><span class="unit">%</span></div></div>
+              <div class="field"><label for="silver-oop">OOP max</label><div class="inp"><span class="pre">$</span><input id="silver-oop" type="number" min="0" step="50" value="9200"></div></div>
+            </div>
+            <div class="sec">Bronze</div>
+            <div class="row-3">
+              <div class="field"><label for="bronze-ded">Deductible</label><div class="inp"><span class="pre">$</span><input id="bronze-ded" type="number" min="0" step="50" value="7600"></div></div>
+              <div class="field"><label for="bronze-coins">Coinsurance</label><div class="inp"><input id="bronze-coins" type="number" min="0" max="100" step="1" value="40"><span class="unit">%</span></div></div>
+              <div class="field"><label for="bronze-oop">OOP max</label><div class="inp"><span class="pre">$</span><input id="bronze-oop" type="number" min="0" step="50" value="10500"></div></div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>Verdict</h2><span class="hint">premium tax credit</span></div>
+        <div id="aca-verdict"></div>
+        <div id="aca-stats"></div>
+        <div id="aca-table"></div>
+        <div class="res-actions">
+          <button type="button" class="btn" data-action="summary">Copy summary</button>
+          <button type="button" class="btn ghost" data-action="link">Share link</button>
+          <button type="button" class="btn ghost" data-action="png">Save card (PNG)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel chart-panel" style="margin-top:16px">
+      <div class="chart-head"><h2>What you pay for coverage as income rises</h2><span class="hint">hover the curve, or click to move your income</span></div>
+      <div class="legend" id="aca-legend"></div>
+      <div class="chart-wrap"><canvas id="aca-chart"></canvas></div>
+      <div class="chart-readout" id="aca-readout"></div>
+    </div>
+
+    <div class="panel" style="margin-top:16px"><div id="aca-cliff"></div></div>
+  </section>
+
+  <!-- ============================ ARTICLE ============================ -->
+  <article class="article" id="how">
+    <h2>How to read a health plan in one curve</h2>
+    <p>Every employer plan and every marketplace plan is the same three-number machine: a <b>premium</b> you pay whether or not you use it, a <b>deductible</b> you pay before the plan starts sharing, and a <b>coinsurance</b> rate you pay after that until you hit an <b>out-of-pocket maximum</b>. After the cap the plan pays 100%. That is the whole structure, and it means the annual cost is not one number — it is a line that bends twice.</p>
+    <p>PlanCliff draws that line for each plan. The horizontal axis is the year's allowed in-network medical spending, the amount your insurer would have paid the providers before the plan shares any of it. The vertical axis is what actually leaves your bank account: twelve premiums plus your share of the care, minus any employer HSA deposit, minus the tax you save on HSA or FSA contributions.</p>
+
+    <h3>The three segments</h3>
+    <ol>
+      <li><b>Below the deductible.</b> You pay 100% of the allowed amount, so the line rises a dollar for every dollar of care. Slope = 1.</li>
+      <li><b>Between the deductible and the out-of-pocket maximum.</b> You pay your coinsurance share only, so the line rises at 20¢ or 10¢ per dollar. Slope = the coinsurance rate.</li>
+      <li><b>Past the out-of-pocket maximum.</b> The line is flat. The plan absorbs everything else, however large it gets. This flat right-hand section is the <b>worst case</b>: premium plus cap, and not a cent more.</li>
+    </ol>
+    <p>Because the slope only changes at those two points, two plans can only cross a limited number of times, and each crossing can be solved exactly rather than sampled. That is why PlanCliff reports break-evens to the dollar — $3,300, not "around three thousand".</p>
+
+    <h3>Worked example: the cheap premium loses at $3,000</h3>
+    <p>Take the three sample plans loaded above — a $180/month HDHP with a $4,000 deductible and a $6,500 cap, a $300/month PPO with a $1,500 deductible and a $9,000 cap, and a $470/month PPO with a $500 deductible and a $4,500 cap.</p>
+    <div class="tw"><table class="tbl">
+      <thead><tr><th>Annual care</th><th>HDHP + HSA</th><th>PPO Silver</th><th>PPO Gold</th><th>Cheapest</th></tr></thead>
+      <tbody>
+        <tr><td>$0</td><td>$2,160</td><td>$3,600</td><td>$5,640</td><td>HDHP by $1,440</td></tr>
+        <tr><td>$3,300</td><td>$5,460</td><td>$5,460</td><td>$6,420</td><td>tie — first break-even</td></tr>
+        <tr><td>$10,000</td><td>$7,360</td><td>$6,800</td><td>$7,090</td><td>PPO Silver by $560</td></tr>
+        <tr><td>$20,000</td><td>$8,660</td><td>$8,800</td><td>$8,090</td><td>PPO Gold by $570</td></tr>
+        <tr><td>$60,000</td><td>$8,660</td><td>$12,600</td><td>$10,140</td><td>HDHP by $1,480</td></tr>
+      </tbody>
+    </table></div>
+    <p>The HDHP is cheapest from the first dollar of care, stops being cheapest at <b>$3,300</b>, and comes back on top above <b>$25,700</b> — not because it became generous, but because its $6,500 out-of-pocket maximum is the lowest of the three and the cheapest year at the cap wins. That is the fact a premium table hides: <b>the plan you choose is a bet on how much care you will use, and the cap is the part of the bet you cannot lose twice.</b></p>
+
+    <h3>HSA and FSA: the tax effect is real but it is not a discount on the premium</h3>
+    <p>An HSA contribution is not spending — the money stays yours and rolls over, so the only change to this year's cost is the tax you did not pay. At a 22% federal rate plus 7.65% payroll tax, $4,400 into an HSA saves about <b>$1,304</b>. Applied to the sample HDHP at $6,000 of care, its year falls from $6,560 to $5,256, and its break-even with the PPO moves out.</p>
+    <ul>
+      <li><b>2026 HSA limits:</b> $4,400 self-only, $8,750 family, plus a $1,000 catch-up from age 55. Employer deposits count against the limit, so a $1,000 employer seed leaves $3,400 of your own room.</li>
+      <li><b>2026 health FSA limit:</b> $3,400, with up to $680 carried over to the next plan year if the employer offers it. Anything else left over is forfeited.</li>
+      <li><b>The FSA trap:</b> the limit is not a target. On the PPO Silver plan at $6,000 of care your own share is $2,400, so a full $3,400 FSA strands $1,000 — $680 carried, <b>$320 gone</b>. Size the FSA to your expected out-of-pocket plus dental and vision, not to the maximum.</li>
+      <li><b>You cannot run both.</b> Coverage under a general-purpose health FSA disqualifies you from HSA contributions for those months. A limited-purpose FSA (dental and vision only) does not.</li>
+      <li><b>2027 note:</b> the IRS has announced 2027 HSA limits of $4,500 self-only and $9,000 family, about $22 more tax saving at 22%. The conclusions on this page do not move.</li>
+    </ul>
+    <p>HSA-qualifying plans are not just "high deductible". For 2026 the plan needs a deductible of at least $1,700 self-only ($3,400 family) and an out-of-pocket maximum no higher than $8,500 ($17,000). A plan outside those bounds cannot be paired with an HSA however it is marketed.</p>
+
+    <h3 id="aca">The 400% cliff is back for 2027</h3>
+    <p>The enhanced premium tax credit that removed the income ceiling expired at the end of 2025. For 2027 coverage the rule is the original one: a household gets a credit only between <b>100% and 400% of the federal poverty line</b>. Using the 2026 HHS guidelines that govern 2027 coverage, 400% is <b>$63,840</b> for one person, $86,560 for two, $109,280 for three and <b>$132,000</b> for four.</p>
+    <p>The credit itself is the benchmark silver premium minus a required contribution that is a share of your income. The share rises through the income bands; for 2027 Rev. Proc. 2026-26 sets it as follows:</p>
+    <div class="tw"><table class="tbl">
+      <thead><tr><th>Household income, % of FPL</th><th>Applicable percentage</th><th>For one person (annual)</th></tr></thead>
+      <tbody>
+        <tr><td>Under 133%</td><td>2.15%</td><td>up to $21,227</td></tr>
+        <tr><td>133% – 150%</td><td>3.23% – 4.30%</td><td>$21,227 – $23,940</td></tr>
+        <tr><td>150% – 200%</td><td>4.30% – 6.78%</td><td>$23,940 – $31,920</td></tr>
+        <tr><td>200% – 250%</td><td>6.78% – 8.66%</td><td>$31,920 – $39,900</td></tr>
+        <tr><td>250% – 300%</td><td>8.66% – 10.22%</td><td>$39,900 – $47,880</td></tr>
+        <tr><td>300% – 400%</td><td>10.22%</td><td>$47,880 – $63,840</td></tr>
+        <tr><td>Above 400%</td><td>no credit</td><td>over $63,840</td></tr>
+      </tbody>
+    </table></div>
+    <p>At $45,000 a single adult sits at 282% of FPL, where the share is about 9.66%, so the required contribution is roughly $4,346. Against an $850 benchmark silver premium that is a credit of <b>$5,854</b> a year. At $63,840 the credit is $3,676. At $63,841 it is <b>zero</b>. One dollar of extra income costs $3,676 — and that is why the curve on this page jumps vertically at the line instead of bending.</p>
+    <p>The percentage table has smaller steps of its own at 150%, 200%, 250% and 300% of FPL, where the required share of income jumps a little even though nothing else changes. They cost tens or hundreds of dollars rather than thousands, but they are the reason a raise can be worth less than it looks.</p>
+    <p><b>What actually lowers MAGI:</b> pre-tax 401(k) and 403(b) deferrals, payroll HSA contributions, a traditional IRA or SEP contribution, the self-employed health insurance deduction, and HSA contributions made outside payroll (which come off the 1040 directly). All of them have to happen inside the tax year the marketplace checks, and the credit is reconciled on Form 8962 when you file.</p>
+
+    <h3>What this model leaves out</h3>
+    <ul>
+      <li><b>Copays and drug tiers.</b> Modelled as coinsurance only. A $30 copay plan behaves a little differently per visit than the straight percentage here.</li>
+      <li><b>Out-of-network care.</b> Only in-network allowed amounts are compared. Balance billing and out-of-network deductibles are separate numbers on the Summary of Benefits.</li>
+      <li><b>Cost-sharing reductions.</b> If your income is under 250% of FPL and you buy a silver plan with CSR, the deductible and cap in the calculator are not the ones you will get — they are far lower. Enter those lower figures to see the effect.</li>
+      <li><b>HRA and FSA reimbursement of premiums, and the self-employed health insurance deduction</b>, which would change the net premium for a marketplace buyer.</li>
+      <li><b>State premium tax credits and Medicaid or CHIP eligibility</b>, which can override the federal cliff entirely at low income.</li>
+      <li><b>The time value of money.</b> An HSA dollar invested at 7% for 30 years is worth more than the tax saved today; this tool counts only the tax.</li>
+    </ul>
+    <p>None of that changes the shape of the decision. It changes the numbers on the Summary of Benefits you should read before you enrol.</p>
+  </article>
+
+  <div class="faq" id="faq">
+    <h2 style="margin:0 0 12px;font-size:21px;font-weight:800;letter-spacing:-.035em">Questions people ask before they pick</h2>
+    <details><summary>Is an HDHP with an HSA cheaper than a PPO?</summary><div class="a">
+      <p>It depends on how much care you expect, and the answer usually changes once. An HDHP typically wins at very low spending — the lower premium plus an employer HSA deposit outweighs the bigger deductible. The traditional PPO takes over in the middle, once the deductible gap exceeds the premium gap. Past the out-of-pocket maximum the HDHP can win again if its cap is lower, which is common because HSA-qualifying plans are limited to $8,500 of self-only cost sharing in 2026. The calculator solves the exact points so you can see which zone you are in.</p>
+    </div></details>
+    <details><summary>Why does the same plan appear cheapest at both low and high spending?</summary><div class="a">
+      <p>Because a plan has two independent levers: what you pay before the deductible is met, and the ceiling you can never pass. A low-premium, low-cap plan is cheapest from the first dollar and again past the point where its cap is reached, while a low-deductible, high-cap plan can be cheapest only in the middle. Every crossing is a dollar amount where two plans cost the same for the year.</p>
+    </div></details>
+    <details><summary>Did the ACA 400% federal poverty level cliff come back for 2027?</summary><div class="a">
+      <p>Yes. The enhanced subsidies that lifted the income ceiling expired at the end of 2025. For 2027 coverage a household needs MAGI between 100% and 400% of the federal poverty line to receive a premium tax credit: $63,840 for one person, $132,000 for four, using the 2026 HHS guidelines that govern 2027 coverage. One dollar above the line means a credit of zero.</p>
+    </div></details>
+    <details><summary>What counts as MAGI for the premium tax credit?</summary><div class="a">
+      <p>Adjusted gross income plus tax-exempt interest, tax-exempt foreign earned income, non-taxable Social Security benefits and excluded foreign income. Wages, self-employment income, interest, dividends, capital gains, rental income and unemployment benefits all flow into it. Pre-tax retirement deferrals, payroll HSA contributions, a traditional IRA deduction and the self-employed health insurance deduction lower it.</p>
+    </div></details>
+    <details><summary>Are the HSA and FSA limits here for 2026 or 2027?</summary><div class="a">
+      <p>The account limits modelled are the 2026 figures: $4,400 self-only and $8,750 family for an HSA, plus a $1,000 catch-up at 55 or older, and $3,400 for a health FSA with a $680 carryover. The IRS has announced 2027 HSA limits of $4,500 self-only and $9,000 family in Publication 969, worth about $22 more tax saving at 22%, which changes nothing about the plan decision.</p>
+    </div></details>
+    <details><summary>Can I contribute to an HSA and a health FSA in the same year?</summary><div class="a">
+      <p>Not with a general-purpose health FSA. Coverage under a general FSA that can reimburse any medical expense disqualifies you from HSA contributions for those months, even if you never use it. A limited-purpose FSA covering only dental and vision, or a post-deductible FSA, does not block HSA eligibility. This calculator models one or the other, and ignores the FSA field on a plan marked HSA-eligible.</p>
+    </div></details>
+    <details><summary>How does coinsurance make the curve bend?</summary><div class="a">
+      <p>Below the deductible you pay 100% of the allowed amount, so the line rises one dollar per dollar of care. After it you pay only your share, so the line rises at 10% or 20%. Once your spending reaches the out-of-pocket maximum the line goes flat because the plan pays the rest of the year. Those two bends are the only slope changes, which is why break-evens are exact and not sampled.</p>
+    </div></details>
+    <details><summary>Does the calculator include copays, out-of-network care or prescriptions?</summary><div class="a">
+      <p>No. It models in-network allowed spending with a deductible, a coinsurance rate and an out-of-pocket maximum — the structure that decides HDHP versus PPO. Copay plans, drug tiers, out-of-network balance billing and surprise bills sit on top. Choose the shape of the plan here, then read the Summary of Benefits and Coverage for the copay detail.</p>
+    </div></details>
+    <details><summary>How accurate is the premium tax credit estimate?</summary><div class="a">
+      <p>It applies the 2027 applicable percentage table from Rev. Proc. 2026-26 to household income against the 2026 HHS poverty guidelines, then subtracts that required contribution from the benchmark silver premium you enter. Your marketplace figure also depends on the ages enrolled, the rating area, tobacco use and the exact benchmark plan, so treat this as a planning number and confirm it in your marketplace account before you enrol.</p>
+    </div></details>
+    <details><summary>Is my income or health spending sent anywhere?</summary><div class="a">
+      <p>No. Everything runs in your browser: no account, no server, no upload. A share link carries your inputs after the <code>#</code> in the URL, and browsers never send that part to a server.</p>
+    </div></details>
+  </div>
+
+  <div class="sources">
+    <h3>Sources</h3>
+    <ul>
+      <li>IRS Rev. Proc. 2025-19 §2.01 — 2026 HSA contribution limits ($4,400 self-only, $8,750 family), HDHP minimum deductible ($1,700 / $3,400) and out-of-pocket maximum ($8,500 / $17,000). <a href="https://www.irs.gov/pub/irs-drop/rp-25-19.pdf" rel="noopener nofollow" target="_blank">irs.gov/pub/irs-drop/rp-25-19.pdf</a></li>
+      <li>IRS Publication 969, <em>Health Savings Accounts and Other Tax-Favored Health Plans</em> — $1,000 catch-up at 55+, 2027 HSA limits of $4,500 / $9,000 noted in the 2026 edition. <a href="https://www.irs.gov/pub/irs-pdf/p969.pdf" rel="noopener nofollow" target="_blank">irs.gov/pub/irs-pdf/p969.pdf</a></li>
+      <li>IRS Rev. Proc. 2025-32 / Notice 2025-67 — 2026 health FSA limit of $3,400 and the $680 carryover maximum.</li>
+      <li>IRS Rev. Proc. 2026-26 §3.01 — 2027 applicable percentage table (2.15% to 10.22%) and the 10.22% required contribution percentage. <a href="https://www.irs.gov/pub/irs-drop/rp-26-26.pdf" rel="noopener nofollow" target="_blank">irs.gov/pub/irs-drop/rp-26-26.pdf</a></li>
+      <li>HHS ASPE, 2026 poverty guidelines — $15,960 for one person, $33,000 for four, $5,680 per additional person; these govern 2027 coverage under 26 CFR 1.36B-1(h).</li>
+      <li>Congressional Research Service R44425, updated 10 December 2026 — premium tax credit eligibility for tax year 2027 and the resumption of the 400% FPL phase-out. <a href="https://crsreports.congress.gov/product/pdf/R/R44425" rel="noopener nofollow" target="_blank">crsreports.congress.gov</a></li>
+      <li>IRC §223 (HSA eligibility), §36B (premium tax credit), §125 (cafeteria plans), and the ACA out-of-pocket maximum rule at 45 CFR 156.130.</li>
+    </ul>
+  </div>
+
+  <div class="disclaimer">
+    <h3>Disclaimer</h3>
+    <p>PlanCliff is an educational estimate, not insurance advice, a quote, a tax opinion or a legal opinion. It uses publicly published federal limits and a simplified cost model: in-network allowed spending, one deductible, one coinsurance rate, one out-of-pocket maximum, and no copays, drug tiers, out-of-network care or cost-sharing reductions. Real plans differ, employers subsidise premiums differently, and state rules vary. Verify every number against the plan's Summary of Benefits and Coverage and your actual premium before you enrol, and confirm tax positions with a licensed professional. Nothing you type leaves your browser.</p>
+  </div>
+
+  <footer class="foot">
+    <span class="fl">PlanCliff · health plan cost curve · built 15 December 2026</span>
+    <nav>
+      <a href="./">Calculator</a>
+      <a href="policy/">Privacy &amp; terms</a>
+      <a href="#how">Method</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </footer>
+</main>
+
+<div id="toast"></div>
+<script src="assets/plan-engine.js"></script>
+<script src="assets/chart.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
