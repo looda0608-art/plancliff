@@ -324,6 +324,7 @@
         });
       }
     }
+    markers.sort(function (a, b) { return a.x - b.x; });
     var yMax = Math.max.apply(null, data.map(function (r) { return Math.max.apply(null, r.net); })) * 1.06;
     chartSpec = {
       series: series, xMin: 0, xMax: max, yMin: 0, yMax: yMax,
