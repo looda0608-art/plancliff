@@ -109,7 +109,7 @@
    * ------------------------------------------------------------------ */
   function planField(pi, key, label, value, opts) {
     opts = opts || {};
-    var pre = opts.pre || '$';
+    var pre = opts.pre === undefined ? '$' : opts.pre;
     var unit = opts.unit || '';
     return '' +
       '<div class="f"' + (opts.hidden ? ' hidden' : '') + ' data-field="' + key + '">' +
