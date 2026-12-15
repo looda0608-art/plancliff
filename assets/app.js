@@ -407,21 +407,23 @@
     '</div>';
 
     var tbl = '<div class="tbl-wrap"><table class="tbl"><thead><tr>' +
-      '<th>Plan</th><th>Full premium/yr</th><th>Credit</th><th>Net premium</th><th>Deductible</th>' +
-      '<th>Your share at ' + money0(spend) + '</th><th>Total</th></tr></thead><tbody>' +
+      '<th>Plan</th><th>Premium/yr</th><th>Credit</th><th>Net premium</th>' +
+      '<th>Your share</th><th>Total</th></tr></thead><tbody>' +
       '<tr' + (sc.cheaper === 'silver' ? ' class="win"' : '') + '>' +
         '<td><span class="dot" style="background:#5b93f7"></span>Silver</td>' +
         '<td>' + money0(sc.silverAnnual) + '</td><td>' + money0(sc.creditForPlan) + '</td>' +
-        '<td>' + money0(sc.netSilverPremium) + '</td><td>' + money0(state.aca.silverDeductible) + '</td>' +
+        '<td>' + money0(sc.netSilverPremium) + '</td>' +
         '<td>' + money0(sc.silverOOP) + '</td><td class="v">' + money0(sc.silverTotal) + '</td></tr>' +
       '<tr' + (sc.cheaper === 'bronze' ? ' class="win"' : '') + '>' +
         '<td><span class="dot" style="background:#2ee6a8"></span>Bronze</td>' +
         '<td>' + money0(sc.bronzeAnnual) + '</td><td>$0</td>' +
-        '<td>' + money0(sc.netBronzePremium) + '</td><td>' + money0(state.aca.bronzeDeductible) + '</td>' +
+        '<td>' + money0(sc.netBronzePremium) + '</td>' +
         '<td>' + money0(sc.bronzeOOP) + '</td><td class="v">' + money0(sc.bronzeTotal) + '</td></tr>' +
       '</tbody></table></div>' +
-      '<p class="tip">Only silver plans receive the premium tax credit, so every dollar of benchmark premium matters. ' +
-      'A bronze plan is never subsidised; a gold plan is subsidised at the same dollar amount as silver.</p>';
+      '<p class="tip">Your share is what you pay of the ' + money0(spend) + ' of care; deductible ' + money0(state.aca.silverDeductible) +
+      ' on silver, ' + money0(state.aca.bronzeDeductible) + ' on bronze. ' +
+      'Only silver plans receive the premium tax credit, so every dollar of benchmark premium matters: ' +
+      'a bronze plan is never subsidised, and a gold plan gets the same dollar credit as silver.</p>';
 
     var cliff = '<div class="sec">The 400% FPL cliff</div>' +
       '<div class="cliff-grid">' +
