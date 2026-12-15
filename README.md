@@ -58,3 +58,24 @@ The page says so in the disclaimer and in the "what this model leaves out" secti
 ## Deploy
 
 GitHub Pages serves `main` from the repository root; `.nojekyll` keeps the asset paths literal.
+
+`deploy_api.py "message"` publishes this folder over the REST API (the sandbox's git-over-HTTPS
+credential path is refused for this repository, the API is not). GitHub Pages caches the HTML and
+assets for 10 minutes, so **bump the `?v=` query on `style.css` and the three scripts in
+`index.html` with every deploy** — otherwise a browser keeps the previous document.
+
+```bash
+sed -i 's/?v=20261215h/?v=20261216a/g' index.html
+python3 check_static.py && python3 deploy_api.py "what changed"
+```
+
+## Screenshots
+
+| File | What it shows |
+|---|---|
+| `shots/01-employer-verdict.png` | employer mode, $20,000 of care, verdict + numbers |
+| `shots/02-employer-chart.png` | the cost curve with break-even markers |
+| `shots/03-aca-panel.png` | ACA mode inputs and premium tax credit verdict |
+| `shots/04-aca-subsidy-curve.png` | the 400% FPL cliff as a vertical jump |
+| `shots/05-share-card-employer.png` | downloaded PNG summary card (plans) |
+| `shots/06-share-card-aca.png` | downloaded PNG summary card (ACA) |
