@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://looda0608-art.github.io/plancliff/sitemap.xml
+Sitemap: https://loodatools.com/plancliff/sitemap.xml

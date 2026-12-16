@@ -4,7 +4,7 @@ A static, no-account web tool that puts up to three health plans on one cost cur
 $0 to $150,000 of annual care, solves the break-even points exactly, and adds the HSA/FSA
 tax effect plus the 2027 ACA premium tax credit cliff.
 
-Live: https://looda0608-art.github.io/plancliff/
+Live: https://loodatools.com/plancliff/
 
 ## What it does
 
