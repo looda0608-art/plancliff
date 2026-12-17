@@ -417,14 +417,15 @@
         '<td>' + money0(sc.silverOOP) + '</td><td class="v">' + money0(sc.silverTotal) + '</td></tr>' +
       '<tr' + (sc.cheaper === 'bronze' ? ' class="win"' : '') + '>' +
         '<td><span class="dot" style="background:#2ee6a8"></span>Bronze</td>' +
-        '<td>' + money0(sc.bronzeAnnual) + '</td><td>$0</td>' +
+        '<td>' + money0(sc.bronzeAnnual) + '</td><td>' + money0(sc.creditForBronze) + '</td>' +
         '<td>' + money0(sc.netBronzePremium) + '</td>' +
         '<td>' + money0(sc.bronzeOOP) + '</td><td class="v">' + money0(sc.bronzeTotal) + '</td></tr>' +
       '</tbody></table></div>' +
       '<p class="tip">Your share is what you pay of the ' + money0(spend) + ' of care; deductible ' + money0(state.aca.silverDeductible) +
       ' on silver, ' + money0(state.aca.bronzeDeductible) + ' on bronze. ' +
-      'Only silver plans receive the premium tax credit, so every dollar of benchmark premium matters: ' +
-      'a bronze plan is never subsidised, and a gold plan gets the same dollar credit as silver.</p>';
+      'The credit is the same dollar amount on any metal level, but it can never exceed the plan\u2019s own premium: ' +
+      'a bronze plan cheaper than your credit costs $0 (the excess is not paid out), and a gold plan simply pays the difference. ' +
+      'What bronze gives up is the silver cost-sharing reduction, which the deductible above does not model.</p>';
 
     var cliff = '<div class="sec">The 400% FPL cliff</div>' +
       '<div class="cliff-grid">' +
@@ -464,7 +465,7 @@
     }, 5, 240);
     var series = [
       { name: 'Silver, after credit', color: '#5b93f7', width: 2.5, points: data.map(function (d) { return [d.magi, d.silver]; }) },
-      { name: 'Bronze, no credit', color: '#2ee6a8', width: 2.2, points: data.map(function (d) { return [d.magi, d.bronze]; }) }
+      { name: 'Bronze, after credit', color: '#2ee6a8', width: 2.2, points: data.map(function (d) { return [d.magi, d.bronze]; }) }
     ];
     var yMax = Math.max(state.aca.silverMonthly, state.aca.bronzeMonthly) * 12 * 1.08;
     chartSpec = {
@@ -481,7 +482,7 @@
     C.draw(canvas, chartSpec);
     $('aca-legend').innerHTML =
       '<span><i style="background:#5b93f7"></i>Silver net premium</span>' +
-      '<span><i style="background:#2ee6a8"></i>Bronze premium</span>' +
+      '<span><i style="background:#2ee6a8"></i>Bronze net premium</span>' +
       '<span><i class="dash"></i>400% FPL cliff</span>';
     updateAcaReadout(input);
   }
@@ -490,8 +491,9 @@
     var x = hoverX === null ? state.aca.magi : hoverX;
     var c = E.acaCredit({ householdSize: state.aca.householdSize, magi: x, benchmarkMonthly: state.aca.benchmarkMonthly });
     var silver = Math.max(0, state.aca.silverMonthly * 12 - Math.min(c.credit, state.aca.silverMonthly * 12));
+    var bronze = Math.max(0, state.aca.bronzeMonthly * 12 - Math.min(c.credit, state.aca.bronzeMonthly * 12));
     $('aca-readout').innerHTML = 'At <b>' + money0(x) + '</b> MAGI (' + (c.ratio * 100).toFixed(0) + '% FPL): credit <b>' +
-      money0(c.credit) + '</b> · silver ' + money0(silver) + ' · bronze ' + money0(state.aca.bronzeMonthly * 12);
+      money0(c.credit) + '</b> · silver ' + money0(silver) + ' · bronze ' + money0(bronze);
   }
 
   /* ------------------------------------------------------------------ *
@@ -563,7 +565,7 @@
       side = [
         { color: '#5b93f7', label: 'Credit', value: money0(sc.credit.credit) },
         { color: '#5b93f7', label: 'Net silver premium', value: money0(sc.netSilverPremium) },
-        { color: '#2ee6a8', label: 'Bronze premium', value: money0(sc.netBronzePremium) },
+        { color: '#2ee6a8', label: 'Bronze net premium', value: money0(sc.netBronzePremium) },
         { color: '#ff7285', label: 'Cliff at', value: money0(sc.credit.cliff) }
       ];
     } else {
@@ -658,7 +660,7 @@
       lines.push('Household of ' + c.householdSize + ', MAGI ' + money0(c.magi) + ' (' + (c.ratio * 100).toFixed(1) + '% FPL)');
       lines.push('Cliff at ' + money0(c.cliff) + ' · credit ' + money0(c.credit) + ' a year');
       lines.push('Silver: ' + money0(sc.silverAnnual) + ' - credit = ' + money0(sc.netSilverPremium) + ' net');
-      lines.push('Bronze: ' + money0(sc.bronzeAnnual) + ' (no credit)');
+      lines.push('Bronze: ' + money0(sc.bronzeAnnual) + ' - credit ' + money0(sc.creditForBronze) + ' = ' + money0(sc.netBronzePremium) + ' net');
       lines.push('At ' + money0(state.aca.spend) + ' of care: silver ' + money0(sc.silverTotal) + ', bronze ' + money0(sc.bronzeTotal));
       lines.push('Crossing the cliff costs ' + money0(sc.cliffLoss) + ' in one dollar.');
     } else {

@@ -30,7 +30,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  var ENGINE_VERSION = '2027.1';
+  var ENGINE_VERSION = '2027.2';
   var SPEND_MAX = 150000;          // right edge of the cost curve, dollars of allowed care
   var FICA_RATE = 0.0765;          // 6.2% Social Security + 1.45% Medicare, employee share
 
@@ -437,8 +437,15 @@
     var silverAnnual = silverMonthly * 12;
     var bronzeAnnual = bronzeMonthly * 12;
 
+    /* The credit is measured against the benchmark silver plan but applied to whichever
+     * plan is enrolled in, and it can never exceed that plan's own premium
+     * (IRC §36B(b)(2): the lesser of the enrollment premium or the benchmark excess).
+     * A bronze plan priced below the calculated credit therefore costs $0, not its full
+     * premium — the excess is not refunded as cash. */
     var creditForPlan = Math.min(base.credit, silverAnnual);
+    var creditForBronze = Math.min(base.credit, bronzeAnnual);
     var netSilver = silverAnnual - creditForPlan;
+    var netBronze = bronzeAnnual - creditForBronze;
     var silverPlan = { name: 'Silver', premiumMonthly: silverMonthly, deductible: i.silverDeductible,
       coinsurance: i.silverCoinsurance, oopMax: i.silverOopMax, hsaEligible: false };
     var bronzePlan = { name: 'Bronze', premiumMonthly: bronzeMonthly, deductible: i.bronzeDeductible,
@@ -455,13 +462,14 @@
       silverAnnual: silverAnnual,
       bronzeAnnual: bronzeAnnual,
       creditForPlan: creditForPlan,
+      creditForBronze: creditForBronze,
       netSilverPremium: netSilver,
-      netBronzePremium: bronzeAnnual,
+      netBronzePremium: netBronze,
       silverOOP: silverOOP,
       bronzeOOP: bronzeOOP,
       silverTotal: netSilver + silverOOP,
-      bronzeTotal: bronzeAnnual + bronzeOOP,
-      cheaper: (netSilver + silverOOP) <= (bronzeAnnual + bronzeOOP) ? 'silver' : 'bronze',
+      bronzeTotal: netBronze + bronzeOOP,
+      cheaper: (netSilver + silverOOP) <= (netBronze + bronzeOOP) ? 'silver' : 'bronze',
       cliffCreditAtLine: atCliff.credit,
       cliffCreditAbove: above.credit,
       cliffLoss: Math.max(0, atCliff.credit - above.credit),
@@ -489,7 +497,7 @@
         magi: magi,
         credit: credit,
         silver: silverAnnual - credit,
-        bronze: bronzeAnnual
+        bronze: bronzeAnnual - Math.min(c.credit, bronzeAnnual)
       });
     }
     return out;

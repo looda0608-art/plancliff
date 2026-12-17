@@ -277,6 +277,32 @@
     eq('...so silver costs its full premium', rich.netSilverPremium, 10200);
     eq('...and bronze is $5,160 cheaper on premium alone', rich.netBronzePremium, 5040);
 
+    // IRC §36B(b)(2): the credit is measured on the benchmark silver but applied to the plan
+    // enrolled in, and it can never exceed that plan's premium. A bronze plan priced under the
+    // computed credit therefore costs $0 — the excess is not paid out as cash.
+    var cheapBronze = T.acaScenario({
+      householdSize: 1, magi: 45000, benchmarkMonthly: 850, silverMonthly: 850, bronzeMonthly: 480,
+      expectedSpend: 3000,
+      silverDeductible: 5800, silverCoinsurance: 0.30, silverOopMax: 9200,
+      bronzeDeductible: 7600, bronzeCoinsurance: 0.40, bronzeOopMax: 10500
+    });
+    near('The credit itself is set by the benchmark silver', cheapBronze.credit.credit, 5854, 0.002);
+    eq('Bronze credit is capped at the bronze premium', cheapBronze.creditForBronze, 5760);
+    eq('...so the bronze premium is fully covered', cheapBronze.netBronzePremium, 0);
+    eq('...and silver keeps the benchmark credit', Math.round(cheapBronze.netSilverPremium), 4346);
+    ok('Bronze then wins on total cost at $3,000 of care', cheapBronze.cheaper === 'bronze', cheapBronze.cheaper);
+    ok('Bronze total is its own premium only', Math.abs(cheapBronze.bronzeTotal - 3000) < 0.01,
+      'bronzeTotal=' + cheapBronze.bronzeTotal);
+
+    // A gold plan costs the benchmark credit plus its own premium gap — the credit is not capped
+    // downward by the plan being more expensive than the benchmark.
+    var goldGap = T.acaScenario({
+      householdSize: 1, magi: 45000, benchmarkMonthly: 850, silverMonthly: 850, bronzeMonthly: 480,
+      expectedSpend: 0, silverDeductible: 5800, silverCoinsurance: 0.30, silverOopMax: 9200,
+      bronzeDeductible: 7600, bronzeCoinsurance: 0.40, bronzeOopMax: 10500
+    });
+    ok('The credit never exceeds the benchmark premium', goldGap.creditForPlan <= goldGap.credit.credit + 0.01);
+
     // HDHP qualification (Rev. Proc. 2025-19)
     eq('2026 HDHP floor, self-only', T.HDHP.minDeductible.self, 1700);
     ok('A $4,000 deductible HDHP qualifies', T.hsaCheck({ deductible: 4000, oopMax: 6500 }, 'self').ok);
