@@ -114,6 +114,38 @@
   ]
 }
 </script>
+<style id="dens-css">
+.dens-answer{max-width:1080px;margin:18px auto 0;padding:14px 18px;border-left:4px solid #2563eb;border-radius:12px;background:rgba(37,99,235,.08);line-height:1.6;font-size:15.5px}
+.dens-answer p{margin:0 0 8px}
+.dens-answer p:last-child{margin-bottom:0}
+.dens-answer .dens-no{font-size:14.2px;opacity:.92}
+.dens-block{max-width:1080px;margin:26px auto 0;padding:20px 22px;box-sizing:border-box;border:1px solid rgba(127,127,127,.35);border-radius:16px;background:rgba(127,127,127,.06)}
+.dens-block h2{margin:0 0 10px;font-size:22px;line-height:1.3}
+.dens-block h3{margin:18px 0 6px;font-size:16.5px}
+.dens-block p,.dens-block li{font-size:14.8px;line-height:1.62}
+.dens-block ul{padding-left:20px;margin:6px 0 10px}
+.dens-block a{text-decoration:underline;text-underline-offset:2px}
+.dens-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 4px}
+.dens-tbl{width:100%;border-collapse:collapse;font-size:13.8px;line-height:1.45;min-width:560px}
+.dens-tbl th,.dens-tbl td{border:1px solid rgba(127,127,127,.35);padding:7px 9px;text-align:left;vertical-align:top}
+.dens-tbl thead th{background:rgba(127,127,127,.14);font-weight:700;white-space:nowrap}
+.dens-tbl tr:nth-child(even) td{background:rgba(127,127,127,.04)}
+.dens-note{font-size:12.6px;opacity:.72;margin:4px 0 0}
+.dens-src{font-size:13.6px;line-height:1.7;margin:10px 0 0}
+.dens-src a{text-decoration:underline;text-underline-offset:2px}
+.dens-assume{max-width:1080px;margin:26px auto 0;padding:16px 20px;box-sizing:border-box;border:1px dashed rgba(127,127,127,.55);border-radius:14px;background:rgba(127,127,127,.05);font-size:13.8px;line-height:1.6}
+.dens-assume h2{font-size:16px;margin:0 0 6px}
+.dens-assume ul{margin:4px 0 0;padding-left:20px}
+.dens-assume li{margin:0 0 3px}
+.dens-more{max-width:1080px;margin:26px auto 0;padding:0 0 4px;font-size:14.8px;line-height:1.7}
+.dens-more h2{font-size:18px;margin:0 0 6px}
+.dens-more a{text-decoration:underline;text-underline-offset:2px}
+.ad-slot{margin:26px auto;clear:both;text-align:center;max-width:1080px}
+.ad-slot[hidden]{display:none}
+.ad-slot:not([hidden]){min-height:280px}
+@media(max-width:600px){.ad-slot:not([hidden]){min-height:250px}}
+@media(max-width:560px){.dens-block{padding:16px 14px}.dens-answer{padding:12px 14px}}
+</style>
 <!-- Google tag (gtag.js) — GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
 <script>
@@ -122,6 +154,7 @@
   gtag('js', new Date());
   gtag('config', 'G-T49T0RE5WC');
 </script>
+
 </head>
 <body>
 <div class="glow"></div>
@@ -145,6 +178,12 @@
     <p class="lead">Two plans, three plans — put them on one line from <b>$0 to $150,000</b> of care and the cheap premium stops looking cheap. PlanCliff draws the whole year, marks the exact break-evens, adds the HSA and FSA tax effect, and shows where the 2027 ACA subsidy falls off a cliff.</p>
     <p class="updated">Last verified 15 December 2026 · figures from IRS Rev. Proc. 2025-19, IRS Rev. Proc. 2026-26, HHS ASPE guidelines and CMS · estimates only, not insurance or tax advice</p>
   </section>
+
+<section class="dens-answer" aria-label="Short answer">
+  <p><strong>Short answer.</strong> The cheapest premium is not the cheapest year. With the sample plans on this page, a $180/month HDHP beats a $300/month PPO only below <strong>$3,300</strong> of care (it ties there) and again above <strong>$25,700</strong>: at $10,000 of care the year costs $7,360 on the HDHP vs $6,800 on the PPO, and at $60,000 the HDHP&rsquo;s $6,500 out-of-pocket cap wins at $8,660 vs $12,600. On the marketplace side the <strong>400% FPL cliff is back for 2027 coverage</strong>: household MAGI above <strong>$63,840</strong> (single) or <strong>$132,000</strong> (family of four) means a premium tax credit of $0 &mdash; at $63,840 the credit is $3,676 on an $850/month benchmark, at $63,841 it is zero. Pre-tax 401(k)/HSA contributions lower MAGI; a general-purpose health FSA blocks HSA contributions.</p>
+  <p class="dens-no"><strong>Don&rsquo;t use this calculator if</strong> you need copays, drug tiers, out-of-network care or cost-sharing reductions modeled, you have an HRA or FSA reimbursing premiums / the self-employed health insurance deduction, or your state runs its own premium credit or Medicaid rule.</p>
+</section>
+<div class="ad-slot" data-ad-slot="top" hidden></div>
 
   <div class="mode-tabs" id="calculator">
     <button data-mode="employer" class="on" type="button">Employer plans · HDHP vs PPO</button>
@@ -332,7 +371,10 @@
 
   <!-- ============================ ARTICLE ============================ -->
   <article class="article" id="how">
-    <h2>How to read a health plan in one curve</h2>
+    <div class="ad-slot" data-ad-slot="result" hidden></div>
+
+
+<h2>How to read a health plan in one curve</h2>
     <p>Every employer plan and every marketplace plan is the same three-number machine: a <b>premium</b> you pay whether or not you use it, a <b>deductible</b> you pay before the plan starts sharing, and a <b>coinsurance</b> rate you pay after that until you hit an <b>out-of-pocket maximum</b>. After the cap the plan pays 100%. That is the whole structure, and it means the annual cost is not one number — it is a line that bends twice.</p>
     <p>PlanCliff draws that line for each plan. The horizontal axis is the year's allowed in-network medical spending, the amount your insurer would have paid the providers before the plan shares any of it. The vertical axis is what actually leaves your bank account: twelve premiums plus your share of the care, minus any employer HSA deposit, minus the tax you save on HSA or FSA contributions.</p>
 
@@ -400,7 +442,42 @@
     <p>None of that changes the shape of the decision. It changes the numbers on the Summary of Benefits you should read before you enrol.</p>
   </article>
 
-  <div class="faq" id="faq">
+  <div class="dens-block" id="traps" aria-labelledby="trapsTitle">
+  <h2 id="trapsTitle">Three mistakes that cost real money</h2>
+  <h3>1 &middot; The FSA trap: the limit is not a target</h3>
+  <p>On the PPO Silver plan at $6,000 of care your own share is $2,400, so a full <strong>$3,400</strong> health FSA strands
+  $1,000: $680 carries over at most and <strong>$320 is forfeited</strong>. Size the FSA to expected out-of-pocket plus
+  dental and vision &mdash; and remember a general-purpose health FSA disqualifies you from HSA contributions.</p>
+  <h3>2 &middot; One dollar over 400% FPL</h3>
+  <p>Single adult, 2027 coverage, $850/month benchmark silver. At $63,840 (400% FPL) the credit is
+  $10,200 &minus; 10.22% &times; $63,840 = <strong>$3,676</strong>. At $63,841 it is <strong>$0</strong>. A pre-tax 401(k)
+  deferral, payroll HSA contribution or traditional IRA contribution made inside the tax year lowers MAGI dollar for dollar.</p>
+  <h3>3 &middot; An &ldquo;HSA plan&rdquo; that is not HSA-qualifying</h3>
+  <p>For 2026 the plan needs a deductible of at least <strong>$1,700 self-only / $3,400 family</strong> and an out-of-pocket
+  maximum no higher than <strong>$8,500 / $17,000</strong>. Outside those bounds it cannot be paired with an HSA however it
+  is marketed.</p>
+  <h3>2026 limits modeled vs the 2027 coverage year</h3>
+  <div class="dens-scroll">
+  <table class="dens-tbl">
+    <thead><tr><th>Item</th><th>2026</th><th>2027</th></tr></thead>
+    <tbody>
+      <tr><td>HSA contribution &mdash; self-only / family</td><td>$4,400 / $8,750</td><td>$4,500 / $9,000</td></tr>
+      <tr><td>HSA catch-up (age 55+)</td><td>$1,000</td><td>$1,000</td></tr>
+      <tr><td>HDHP minimum deductible &mdash; self-only / family</td><td>$1,700 / $3,400</td><td>&mdash; (2027 limits not yet modeled)</td></tr>
+      <tr><td>HDHP out-of-pocket maximum &mdash; self-only / family</td><td>$8,500 / $17,000</td><td>&mdash;</td></tr>
+      <tr><td>Health FSA limit / carryover</td><td>$3,400 / $680</td><td>&mdash;</td></tr>
+      <tr><td>400% FPL cliff &mdash; 1 person / family of 4</td><td>$62,600 / $128,600 (2026 coverage)</td><td>$63,840 / $132,000 (2027 coverage)</td></tr>
+      <tr><td>Applicable percentage at 300&ndash;400% FPL</td><td>9.96%</td><td>10.22%</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="dens-note">Sources: IRS Rev. Proc. 2025-19 &sect;2.01 (2026 HSA limits and HDHP thresholds); IRS Publication 969 (2027 HSA limits); IRS Rev. Proc. 2025-32 / Notice 2025-67 (health FSA $3,400 / $680); IRS Rev. Proc. 2026-26 (2027 applicable percentage); HHS 2026 poverty guidelines.</p>
+  <p>The same MAGI drives the <a href="https://loodatools.com/aca-magi-cliff/">ACA 400% FPL cliff calculator</a>; the
+  Medicare equivalent is in the <a href="https://loodatools.com/roth-irmaa-optimizer/">Roth conversion + IRMAA cliff
+  optimizer</a>, and every other 2026 cliff is in <a href="https://loodatools.com/cliffmap/">CliffMap</a>.</p>
+</div>
+
+<div class="faq" id="faq">
     <h2 style="margin:0 0 12px;font-size:21px;font-weight:800;letter-spacing:-.035em">Questions people ask before they pick</h2>
     <details><summary>Is an HDHP with an HSA cheaper than a PPO?</summary><div class="a">
       <p>It depends on how much care you expect, and the answer usually changes once. An HDHP typically wins at very low spending — the lower premium plus an employer HSA deposit outweighs the bigger deductible. The traditional PPO takes over in the middle, once the deductible gap exceeds the premium gap. Past the out-of-pocket maximum the HDHP can win again if its cap is lower, which is common because HSA-qualifying plans are limited to $8,500 of self-only cost sharing in 2026. The calculator solves the exact points so you can see which zone you are in.</p>
@@ -451,6 +528,27 @@
     <h3>Disclaimer</h3>
     <p>PlanCliff is an educational estimate, not insurance advice, a quote, a tax opinion or a legal opinion. It uses publicly published federal limits and a simplified cost model: in-network allowed spending, one deductible, one coinsurance rate, one out-of-pocket maximum, and no copays, drug tiers, out-of-network care or cost-sharing reductions. Real plans differ, employers subsidise premiums differently, and state rules vary. Verify every number against the plan's Summary of Benefits and Coverage and your actual premium before you enrol, and confirm tax positions with a licensed professional. Nothing you type leaves your browser.</p>
   </div>
+
+<section class="dens-more" aria-labelledby="densMoreTitle">
+  <h2 id="densMoreTitle">More free US tax calculators</h2>
+  <p>
+    <a href="https://loodatools.com/aca-magi-cliff/">ACA MAGI &amp; 400% FPL cliff calculator</a> &middot;
+    <a href="https://loodatools.com/roth-irmaa-optimizer/">Roth conversion &amp; IRMAA cliff optimizer</a> &middot;
+    <a href="https://loodatools.com/cliffmap/">CliffMap &mdash; every 2026 federal tax cliff</a> &middot;
+    <a href="https://loodatools.com/tax-harvest/">Tax-loss harvesting calculator</a>
+  </p>
+</section>
+
+<div class="dens-assume">
+  <h2>Assumptions &amp; limitations</h2>
+  <ul>
+    <li><strong>Coverage year:</strong> 2027 marketplace rules (Rev. Proc. 2026-26; 2026 HHS guidelines) with 2026 account limits (Rev. Proc. 2025-19, Notice 2025-67).</li>
+    <li><strong>Model assumptions:</strong> in-network allowed spending, one deductible, one coinsurance rate and one out-of-pocket maximum per plan; twelve premiums; HSA/FSA tax effect at the marginal rate you enter.</li>
+    <li><strong>State income tax</strong> is a flat rate you enter; state premium credits and Medicaid/CHIP eligibility are not modeled.</li>
+    <li>Not modeled: copays, drug tiers, out-of-network care, cost-sharing reductions, HRA/FSA premium reimbursement, the self-employed health insurance deduction.</li>
+    <li>Everything runs in your browser. Educational estimate only &mdash; verify against the plan&rsquo;s Summary of Benefits and Coverage, not insurance or tax advice.</li>
+  </ul>
+</div>
 
 <!-- ideabox:start -->
 <aside class="idb" aria-label="Request a tool · Report a problem">
