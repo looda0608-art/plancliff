@@ -79,3 +79,27 @@ python3 check_static.py && python3 deploy_api.py "what changed"
 | `shots/04-aca-subsidy-curve.png` | the 400% FPL cliff as a vertical jump |
 | `shots/05-share-card-employer.png` | downloaded PNG summary card (plans) |
 | `shots/06-share-card-aca.png` | downloaded PNG summary card (ACA) |
+
+---
+
+## Live tool & hubs
+
+**https://loodatools.com/plancliff/** — free, no sign-up. The cost curve is drawn entirely in the page: premiums and expected spending are never uploaded or stored on a server.
+
+Part of [LoodaTools](https://loodatools.com/) — free, browser-local calculators and file tools. [English hub](https://loodatools.com/en/) · [한국어 허브](https://loodatools.com/) · [About](https://loodatools.com/about.html) · [Privacy](https://loodatools.com/privacy.html) · [Privacy & terms](https://loodatools.com/plancliff/policy/)
+
+## Related calculators
+
+| Calculator | Live | What it pairs with |
+|---|---|---|
+| ACA MAGI & 400% FPL cliff | https://loodatools.com/aca-magi-cliff/ | builds the MAGI this tool then puts on the subsidy curve |
+| Roth conversion + IRMAA optimizer | https://loodatools.com/roth-irmaa-optimizer/ | the Medicare premium version of the same cliff |
+| CliffMap — every 2026 federal tax cliff | https://loodatools.com/cliffmap/ | the tax cliffs around the premium decision |
+| Tax-loss harvesting | https://loodatools.com/tax-harvest/ | keep realized gain from pushing MAGI over the line |
+| 529 K-12 + §25F credit | https://loodatools.com/529-sgo-checker/ | another MAGI-tested credit for the same household |
+
+## Keywords
+
+**English:** HDHP vs PPO calculator, HSA vs FSA comparison, health plan cost curve, break-even health insurance plan, ACA premium tax credit calculator, 400% FPL subsidy cliff 2027, out-of-pocket maximum comparison, employer HSA contribution, FSA carryover $680, no sign-up calculator
+
+**한국어:** HDHP PPO 비교, HSA FSA 계산, 건강보험 비용 곡선, 손익분기 보험료, ACA 보조금 계산기, 2027 보조금 절벽, 본인부담 상한 비교, 무가입 계산기
