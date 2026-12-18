@@ -699,7 +699,12 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
 
 
 
-  <footer class="foot">
+  
+<!-- looda:recent -->
+<div class="lrec" id="looda-recent" data-looda-recent hidden></div>
+<!-- /looda:recent -->
+
+<footer class="foot">
     <span class="fl">PlanCliff · health plan cost curve · built 15 December 2026</span>
     <nav>
       <a href="./">Calculator</a>
@@ -714,5 +719,9 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
 <script src="assets/plan-engine.js?v=20261215h"></script>
 <script src="assets/chart.js?v=20261215h"></script>
 <script src="assets/app.js?v=20261215h"></script>
+<!-- looda:cfg -->
+<script>window.LOODA_PAGE={"key":"plancliff","name":"PlanCliff","name_en":"PlanCliff","group":"미국 건보·은퇴·절벽"};</script>
+<script src="/assets/looda-ux.js?v=20261218" defer></script>
+<!-- /looda:cfg -->
 </body>
 </html>
